@@ -8,13 +8,10 @@ use std::error::Error;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
+    //assign gitin function to usrin to get the return value
+    let inval = getin();
 
-    let usrin = getin();
-    
-    for i in 1..=1  {
-        let req = request(&usrin).await?;
-        println!("{req:?}");
-        println!("{i}")
-    }
+    //going for loop to make request the number of time user want
+    request(&inval.url, inval.count).await?;
     Ok(())
 }
