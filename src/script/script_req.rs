@@ -1,8 +1,8 @@
 use reqwest;
 
 
-pub async fn request() -> Result<(),reqwest::Error>{
-    let response = reqwest::get("https://github.com/NationalSecurityAgency/ghidra").await?.text().await?;
+pub async fn request(url:&String) -> Result<(),reqwest::Error>{
+    let response = reqwest::get(url).await?.text().await?;
     println!("{response}");
     Ok(())
 }
