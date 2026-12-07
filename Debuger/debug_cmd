@@ -1,0 +1,17 @@
+Debug using command line
+
+Linux: rust-gdb target/debug/your_project_name
+macOS: rust-lldb target/debug/your_project_name
+
+
+Once LLDB starts, try these commands:
+Command	Purpose
+breakpoint set --name main	-> Set breakpoint at main
+run	                        -> Start program
+next or n	                -> Execute next line
+step or s	                -> Step into function
+continue or c	            -> Continue execution
+frame variable	            -> Display local variables
+bt	                        -> Show call stack
+frame info	                -> Show current frame
+quit	                    -> Exit debugger

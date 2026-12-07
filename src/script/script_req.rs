@@ -4,8 +4,8 @@ use reqwest;
 pub async fn request(url:&String, count:u64) -> Result<(),reqwest::Error>{
 
     //making request using reqwest with get keyword and pass the url
-    for i in 1..=count {
-        let response = reqwest::get(url).await?.text().await?;
+   let res= for i in 1..=count {
+        let response = reqwest::get(url).await;
         println!("------------------{i}-----------------");
         println!(" ");
         println!("{response}");
