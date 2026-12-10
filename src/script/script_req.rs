@@ -8,8 +8,7 @@ pub async fn request(url: &String, count: u64) -> Result<(), reqwest::Error> {
     for i in 1..=count {
         let response = reqwest::get(url).await?;
         let res_status = response.status();
-        println!("------------------{i}-----------------");
-        println!(" ");
+        println!("\n------------------{i}-----------------\n");
         match res_status {
             StatusCode::OK => {
                 println!("{response:?}")
@@ -22,10 +21,7 @@ pub async fn request(url: &String, count: u64) -> Result<(), reqwest::Error> {
                 )
             }
         }
-        println!(" ");
-        println!("------------------{i}-----------------");
-        println!(" ");
-        println!(" ");
+        println!("\n------------------{i}-----------------\n\n");
     }
     //response check
     Ok(())
