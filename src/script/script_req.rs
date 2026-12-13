@@ -8,10 +8,11 @@ pub async fn request(url: &String, count: u64) -> Result<(), reqwest::Error> {
     for i in 1..=count {
         let response = reqwest::get(url).await?;
         let res_status = response.status();
+        let body = response.text().await?;
         println!("\n------------------{i}-----------------\n");
         match res_status {
             StatusCode::OK => {
-                println!("{response:?}")
+                println!("{body:?}")
             }
             _ => {
                 println!(
